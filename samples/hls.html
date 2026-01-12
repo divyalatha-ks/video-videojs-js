@@ -19,11 +19,20 @@
       width="640"
       height="264"
     >
-      <source src="https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd" />
+      <source src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" />
     </video>
     <script>
       var player = videojs('my-video');
-      const tracker = new VideojsTracker(player);
+      const options = {
+        info: {
+          beacon: 'staging-bam-cell.nr-data.net',
+          applicationID: '286385774',
+          licenseKey: 'NRBR-53d64fae3042586d192',
+        },
+      };
+
+      // // set up new relic videojs tracker
+      const tracker = new VideojsTracker(player, options);
     </script>
   </body>
 </html>
